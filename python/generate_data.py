@@ -1,4 +1,4 @@
-# ===================================================
+ # ===================================================
 # 1. ИМПОРТ БИБЛИОТЕК
 # ===================================================
 import os
@@ -59,6 +59,7 @@ for i in range(0, len(filtered_signal) - WINDOW_SIZE, WINDOW_SIZE):
     window = filtered_signal[i : i + WINDOW_SIZE]
     features.append([np.max(np.abs(window)), np.mean(np.abs(window))])
 
+    # ИСПРАВЛЕНО: Разметка идет по чистому сигналу с учетом задержки фильтра
     start_idx = i + group_delay
     end_idx = start_idx + WINDOW_SIZE
 
@@ -97,11 +98,12 @@ with open("coeffs.hex", "w") as f:
 # ===================================================
 # 9. СОХРАНЕНИЕ ВЕСОВ НЕЙРОНА
 # ===================================================
+# Используется формат Q9.6 (масштаб 64), чтобы избежать переполнения 
 with open("weights.hex", "w") as f:
     for w in [weight1, weight2, bias]:
         w_clipped = np.clip(w, -512.0, 511.9375)
         w_int = int(np.round(w_clipped * 64)) & 0xFFFF
-        f.write(f"{val:04x}\n")
+        f.write(f"{w_int:04x}\n")
 
 print("coeffs.hex и weights.hex созданы")
 
@@ -130,6 +132,3 @@ plt.grid(True)
 plt.tight_layout()
 plt.savefig("docs/graphs.png")
 plt.show()
-
-
-
