@@ -4,7 +4,7 @@ module top (
     output wire anomaly_led, // Пин 15 (светодиод LED0)
     output wire uart_tx_out  // Пин 69 (USB-UART TX)
 );
-    // Отключаем сброс по кнопке, чтобы исключить случайное зависание
+    // Отключение сброса по кнопке, чтобы исключить случайное зависание
     wire sys_reset = 1'b0;
 
     wire signed [15:0] raw_signal;
@@ -44,10 +44,10 @@ module top (
         .score_valid(anomaly_valid)
     );
 
-    // Светодиод: инвертируем anomaly_flag
+    // Светодиод: инвертирование anomaly_flag
     assign anomaly_led = ~anomaly_flag;
 
-    // Отправка в UART: если пришло решение нейрона - шлем '0' или '1'
+    // Отправка в UART: если пришло решение нейрона - отправка '0' или '1'
     wire [7:0] ascii_char = anomaly_flag ? 8'h31 : 8'h30;
 
     uart_tx uart (
