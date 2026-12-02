@@ -1,0 +1,12 @@
+IO_LOC "clk" 4;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=NONE;
+
+IO_LOC "reset" 88;
+IO_PORT "reset" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+IO_LOC "anomaly_led" 15;
+IO_PORT "anomaly_led" IO_TYPE=LVCMOS33 DRIVE=8;
+
+IO_LOC "uart_tx_out" 69;
+IO_PORT "uart_tx_out" IO_TYPE=LVCMOS33 
+PULL_MODE=UP;
