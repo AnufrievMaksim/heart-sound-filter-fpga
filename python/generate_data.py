@@ -59,7 +59,6 @@ for i in range(0, len(filtered_signal) - WINDOW_SIZE, WINDOW_SIZE):
     window = filtered_signal[i : i + WINDOW_SIZE]
     features.append([np.max(np.abs(window)), np.mean(np.abs(window))])
 
-    # ИСПРАВЛЕНО: Разметка идет по чистому сигналу с учетом задержки фильтра
     start_idx = i + group_delay
     end_idx = start_idx + WINDOW_SIZE
 
